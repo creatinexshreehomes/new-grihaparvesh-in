@@ -14,13 +14,423 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      agents: {
+        Row: {
+          agency_name: string | null
+          bio: string | null
+          created_at: string | null
+          districts: string[] | null
+          experience_years: number | null
+          id: string
+          languages: string[] | null
+          lead_quota: number | null
+          leads_used: number | null
+          photo_url: string | null
+          plan_expiry: string | null
+          plan_type: string | null
+          rating: number | null
+          rera_number: string | null
+          total_deals: number | null
+          user_id: string | null
+          verified: boolean | null
+        }
+        Insert: {
+          agency_name?: string | null
+          bio?: string | null
+          created_at?: string | null
+          districts?: string[] | null
+          experience_years?: number | null
+          id?: string
+          languages?: string[] | null
+          lead_quota?: number | null
+          leads_used?: number | null
+          photo_url?: string | null
+          plan_expiry?: string | null
+          plan_type?: string | null
+          rating?: number | null
+          rera_number?: string | null
+          total_deals?: number | null
+          user_id?: string | null
+          verified?: boolean | null
+        }
+        Update: {
+          agency_name?: string | null
+          bio?: string | null
+          created_at?: string | null
+          districts?: string[] | null
+          experience_years?: number | null
+          id?: string
+          languages?: string[] | null
+          lead_quota?: number | null
+          leads_used?: number | null
+          photo_url?: string | null
+          plan_expiry?: string | null
+          plan_type?: string | null
+          rating?: number | null
+          rera_number?: string | null
+          total_deals?: number | null
+          user_id?: string | null
+          verified?: boolean | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agents_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leads: {
+        Row: {
+          budget_max: number | null
+          budget_min: number | null
+          buyer_email: string | null
+          buyer_name: string
+          buyer_phone: string
+          created_at: string | null
+          id: string
+          message: string | null
+          property_id: string | null
+          status: string | null
+        }
+        Insert: {
+          budget_max?: number | null
+          budget_min?: number | null
+          buyer_email?: string | null
+          buyer_name: string
+          buyer_phone: string
+          created_at?: string | null
+          id?: string
+          message?: string | null
+          property_id?: string | null
+          status?: string | null
+        }
+        Update: {
+          budget_max?: number | null
+          budget_min?: number | null
+          buyer_email?: string | null
+          buyer_name?: string
+          buyer_phone?: string
+          created_at?: string | null
+          id?: string
+          message?: string | null
+          property_id?: string | null
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leads_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string | null
+          email: string | null
+          id: string
+          name: string | null
+          phone: string | null
+          role: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string | null
+          email?: string | null
+          id: string
+          name?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          name?: string | null
+          phone?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
+      properties: {
+        Row: {
+          age_years: number | null
+          amenities: string[] | null
+          area_sqft: number | null
+          bhk: number | null
+          city: string
+          contact_name: string | null
+          contact_phone: string | null
+          created_at: string | null
+          description: string | null
+          district: string
+          facing: string | null
+          featured: boolean | null
+          flood_risk: string | null
+          floor_no: number | null
+          furnishing: string | null
+          id: string
+          images: string[] | null
+          locality: string | null
+          parking: boolean | null
+          pincode: string | null
+          posted_by: string | null
+          price: number
+          purpose: string | null
+          rera_number: string | null
+          status: string | null
+          title: string
+          total_floors: number | null
+          type: string | null
+          user_id: string | null
+          vastu_score: number | null
+          verified: boolean | null
+          views: number | null
+        }
+        Insert: {
+          age_years?: number | null
+          amenities?: string[] | null
+          area_sqft?: number | null
+          bhk?: number | null
+          city: string
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string | null
+          description?: string | null
+          district: string
+          facing?: string | null
+          featured?: boolean | null
+          flood_risk?: string | null
+          floor_no?: number | null
+          furnishing?: string | null
+          id?: string
+          images?: string[] | null
+          locality?: string | null
+          parking?: boolean | null
+          pincode?: string | null
+          posted_by?: string | null
+          price: number
+          purpose?: string | null
+          rera_number?: string | null
+          status?: string | null
+          title: string
+          total_floors?: number | null
+          type?: string | null
+          user_id?: string | null
+          vastu_score?: number | null
+          verified?: boolean | null
+          views?: number | null
+        }
+        Update: {
+          age_years?: number | null
+          amenities?: string[] | null
+          area_sqft?: number | null
+          bhk?: number | null
+          city?: string
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string | null
+          description?: string | null
+          district?: string
+          facing?: string | null
+          featured?: boolean | null
+          flood_risk?: string | null
+          floor_no?: number | null
+          furnishing?: string | null
+          id?: string
+          images?: string[] | null
+          locality?: string | null
+          parking?: boolean | null
+          pincode?: string | null
+          posted_by?: string | null
+          price?: number
+          purpose?: string | null
+          rera_number?: string | null
+          status?: string | null
+          title?: string
+          total_floors?: number | null
+          type?: string | null
+          user_id?: string | null
+          vastu_score?: number | null
+          verified?: boolean | null
+          views?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "properties_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reviews: {
+        Row: {
+          agent_id: string | null
+          comment: string | null
+          created_at: string | null
+          id: string
+          rating: number | null
+          reviewer_name: string | null
+        }
+        Insert: {
+          agent_id?: string | null
+          comment?: string | null
+          created_at?: string | null
+          id?: string
+          rating?: number | null
+          reviewer_name?: string | null
+        }
+        Update: {
+          agent_id?: string | null
+          comment?: string | null
+          created_at?: string | null
+          id?: string
+          rating?: number | null
+          reviewer_name?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_properties: {
+        Row: {
+          created_at: string | null
+          property_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          property_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          property_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_properties_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "saved_properties_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      search_alerts: {
+        Row: {
+          active: boolean | null
+          bhk: number | null
+          budget_max: number | null
+          city: string | null
+          created_at: string | null
+          id: string
+          property_type: string | null
+          purpose: string | null
+          user_id: string | null
+        }
+        Insert: {
+          active?: boolean | null
+          bhk?: number | null
+          budget_max?: number | null
+          city?: string | null
+          created_at?: string | null
+          id?: string
+          property_type?: string | null
+          purpose?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          bhk?: number | null
+          budget_max?: number | null
+          city?: string | null
+          created_at?: string | null
+          id?: string
+          property_type?: string | null
+          purpose?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "search_alerts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      site_visits: {
+        Row: {
+          created_at: string | null
+          id: string
+          property_id: string | null
+          scheduled_date: string
+          scheduled_time: string | null
+          status: string | null
+          visitor_name: string
+          visitor_phone: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          property_id?: string | null
+          scheduled_date: string
+          scheduled_time?: string | null
+          status?: string | null
+          visitor_name: string
+          visitor_phone: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          property_id?: string | null
+          scheduled_date?: string
+          scheduled_time?: string | null
+          status?: string | null
+          visitor_name?: string
+          visitor_phone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "site_visits_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      increment_views: { Args: { prop_id: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
