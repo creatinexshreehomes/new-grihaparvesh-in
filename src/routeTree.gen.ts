@@ -9,38 +9,195 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PropertiesRouteImport } from './routes/properties'
+import { Route as PostPropertyRouteImport } from './routes/post-property'
+import { Route as PgHostelsRouteImport } from './routes/pg-hostels'
+import { Route as NewProjectsRouteImport } from './routes/new-projects'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as EmiCalculatorRouteImport } from './routes/emi-calculator'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PropertyIdRouteImport } from './routes/property.$id'
 
+const PropertiesRoute = PropertiesRouteImport.update({
+  id: '/properties',
+  path: '/properties',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostPropertyRoute = PostPropertyRouteImport.update({
+  id: '/post-property',
+  path: '/post-property',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PgHostelsRoute = PgHostelsRouteImport.update({
+  id: '/pg-hostels',
+  path: '/pg-hostels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewProjectsRoute = NewProjectsRouteImport.update({
+  id: '/new-projects',
+  path: '/new-projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmiCalculatorRoute = EmiCalculatorRouteImport.update({
+  id: '/emi-calculator',
+  path: '/emi-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PropertyIdRoute = PropertyIdRouteImport.update({
+  id: '/property/$id',
+  path: '/property/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/emi-calculator': typeof EmiCalculatorRoute
+  '/login': typeof LoginRoute
+  '/new-projects': typeof NewProjectsRoute
+  '/pg-hostels': typeof PgHostelsRoute
+  '/post-property': typeof PostPropertyRoute
+  '/properties': typeof PropertiesRoute
+  '/property/$id': typeof PropertyIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/emi-calculator': typeof EmiCalculatorRoute
+  '/login': typeof LoginRoute
+  '/new-projects': typeof NewProjectsRoute
+  '/pg-hostels': typeof PgHostelsRoute
+  '/post-property': typeof PostPropertyRoute
+  '/properties': typeof PropertiesRoute
+  '/property/$id': typeof PropertyIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/emi-calculator': typeof EmiCalculatorRoute
+  '/login': typeof LoginRoute
+  '/new-projects': typeof NewProjectsRoute
+  '/pg-hostels': typeof PgHostelsRoute
+  '/post-property': typeof PostPropertyRoute
+  '/properties': typeof PropertiesRoute
+  '/property/$id': typeof PropertyIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/emi-calculator'
+    | '/login'
+    | '/new-projects'
+    | '/pg-hostels'
+    | '/post-property'
+    | '/properties'
+    | '/property/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/emi-calculator'
+    | '/login'
+    | '/new-projects'
+    | '/pg-hostels'
+    | '/post-property'
+    | '/properties'
+    | '/property/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/emi-calculator'
+    | '/login'
+    | '/new-projects'
+    | '/pg-hostels'
+    | '/post-property'
+    | '/properties'
+    | '/property/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  EmiCalculatorRoute: typeof EmiCalculatorRoute
+  LoginRoute: typeof LoginRoute
+  NewProjectsRoute: typeof NewProjectsRoute
+  PgHostelsRoute: typeof PgHostelsRoute
+  PostPropertyRoute: typeof PostPropertyRoute
+  PropertiesRoute: typeof PropertiesRoute
+  PropertyIdRoute: typeof PropertyIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/properties': {
+      id: '/properties'
+      path: '/properties'
+      fullPath: '/properties'
+      preLoaderRoute: typeof PropertiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post-property': {
+      id: '/post-property'
+      path: '/post-property'
+      fullPath: '/post-property'
+      preLoaderRoute: typeof PostPropertyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pg-hostels': {
+      id: '/pg-hostels'
+      path: '/pg-hostels'
+      fullPath: '/pg-hostels'
+      preLoaderRoute: typeof PgHostelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-projects': {
+      id: '/new-projects'
+      path: '/new-projects'
+      fullPath: '/new-projects'
+      preLoaderRoute: typeof NewProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emi-calculator': {
+      id: '/emi-calculator'
+      path: '/emi-calculator'
+      fullPath: '/emi-calculator'
+      preLoaderRoute: typeof EmiCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +205,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/property/$id': {
+      id: '/property/$id'
+      path: '/property/$id'
+      fullPath: '/property/$id'
+      preLoaderRoute: typeof PropertyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  EmiCalculatorRoute: EmiCalculatorRoute,
+  LoginRoute: LoginRoute,
+  NewProjectsRoute: NewProjectsRoute,
+  PgHostelsRoute: PgHostelsRoute,
+  PostPropertyRoute: PostPropertyRoute,
+  PropertiesRoute: PropertiesRoute,
+  PropertyIdRoute: PropertyIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

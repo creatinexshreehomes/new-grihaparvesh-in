@@ -1,26 +1,200 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, BadgeCheck, Building2, Calculator, GraduationCap, HandshakeIcon, MapPin, ShieldCheck, Sparkles, Wallet } from "lucide-react";
+import heroImg from "@/assets/hero-patna.jpg";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { SearchBar } from "@/components/SearchBar";
+import { PropertyCard } from "@/components/PropertyCard";
+import { POPULAR_CITIES, PROPERTIES } from "@/lib/bihar-data";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "BiharGhar — Find Your Dream Home in Bihar | Verified Listings" },
+      { name: "description", content: "Browse 50,000+ verified properties across Patna, Gaya, Muzaffarpur, Bhagalpur. Buy, rent or post your property free." },
+    ],
+  }),
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function HomePage() {
+  const featured = PROPERTIES.filter((p) => p.featured);
+  const recent = PROPERTIES.slice(0, 8);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-paper">
+      <Header />
+
+      {/* Hero */}
+      <section className="relative min-h-[600px] flex items-center">
+        <img src={heroImg} alt="Patna skyline" className="absolute inset-0 w-full h-full object-cover" width={1920} height={1080} />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/60 to-navy/30" />
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 py-20 z-10">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 bg-saffron/15 backdrop-blur border border-saffron/30 px-4 py-1.5 rounded-full text-saffron text-xs font-semibold mb-6">
+              <Sparkles className="size-3.5" /> Bihar's #1 Property Portal
+            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
+              Find your <span className="text-saffron">Sapno ka Ghar</span>
+              <br />in the heart of Bihar
+            </h1>
+            <p className="mt-5 text-white/80 text-base sm:text-lg max-w-xl">
+              <span className="font-hindi">बिहार का सबसे भरोसेमंद रियल एस्टेट पोर्टल।</span> From Patna's luxury apartments to Gaya's residential plots — all verified.
+            </p>
+          </div>
+          <div className="mt-10 max-w-5xl">
+            <SearchBar />
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-10 relative z-20">
+        <div className="bg-card border rounded-2xl shadow-elegant grid grid-cols-2 md:grid-cols-4 gap-4 p-6 md:p-8">
+          {[
+            { num: "50,000+", label: "Active Listings" },
+            { num: "38", label: "Bihar Districts" },
+            { num: "100%", label: "Verified" },
+            { num: "Zero", label: "Brokerage" },
+          ].map((s, i) => (
+            <div key={i} className={`text-center ${i > 0 ? "md:border-l" : ""}`}>
+              <div className="text-2xl md:text-3xl font-bold text-navy">{s.num}</div>
+              <div className="text-[11px] md:text-xs text-muted-foreground uppercase tracking-widest mt-1">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured */}
+      <Section
+        eyebrow="Featured" title="Premium Residencies in Bihar"
+        subtitle="Hand-picked listings from top neighborhoods"
+        action={<Link to="/properties" search={{}} className="text-navy font-semibold flex items-center gap-1 hover:text-saffron text-sm">View all <ArrowRight className="size-4" /></Link>}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featured.map((p) => <PropertyCard key={p.id} property={p} />)}
+        </div>
+      </Section>
+
+      {/* Cities */}
+      <section className="bg-navy py-20 mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="mb-10">
+            <span className="text-saffron text-sm font-bold uppercase tracking-widest">Popular Localities</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mt-2">Explore Bihar's hottest markets</h2>
+            <p className="text-white/60 mt-2 font-hindi text-sm">बिहार के लोकप्रिय शहर</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {POPULAR_CITIES.map((c) => (
+              <Link key={c.name} to="/properties" search={{ city: c.name }}
+                className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 hover:border-saffron/50 transition-all">
+                <img src={c.image} alt={c.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
+                <div className="absolute bottom-0 inset-x-0 p-4 text-white">
+                  <div className="flex items-center gap-1 text-[10px] uppercase tracking-widest opacity-70"><MapPin className="size-3" /> Bihar</div>
+                  <h3 className="text-xl font-bold mt-1">{c.name}</h3>
+                  <p className="text-[11px] font-hindi text-saffron">{c.nameHi}</p>
+                  <p className="text-xs text-white/70 mt-1">{c.count.toLocaleString("en-IN")}+ properties</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Us */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+        <div className="text-center mb-14">
+          <span className="text-saffron text-sm font-bold uppercase tracking-widest">Why BiharGhar?</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-navy mt-2">Built for Bihar, by locals who know</h2>
+          <p className="text-muted-foreground mt-2 font-hindi text-sm">क्यों चुनें बिहार घर?</p>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {[
+            { Icon: ShieldCheck, title: "Verified Listings", hi: "सत्यापित", desc: "Every property checked & verified before listing." },
+            { Icon: Wallet, title: "Zero Brokerage", hi: "शून्य दलाली", desc: "Direct owner contact. No middlemen, no extra fees." },
+            { Icon: BadgeCheck, title: "Local Experts", hi: "स्थानीय विशेषज्ञ", desc: "Bihar-specific knowledge of circle rates & laws." },
+            { Icon: HandshakeIcon, title: "Free Posting", hi: "मुफ्त पोस्टिंग", desc: "List unlimited properties at zero cost, forever." },
+          ].map((f) => (
+            <div key={f.title} className="bg-card border rounded-2xl p-6 hover:shadow-card transition-shadow">
+              <div className="size-12 rounded-xl bg-saffron/10 text-saffron grid place-items-center mb-4">
+                <f.Icon className="size-6" />
+              </div>
+              <h3 className="font-bold text-navy">{f.title}</h3>
+              <p className="text-[11px] font-hindi text-saffron">{f.hi}</p>
+              <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Recent listings */}
+      <Section eyebrow="Just Posted" title="Recent Listings in Bihar" subtitle="Fresh properties added this week">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {recent.map((p) => <PropertyCard key={p.id} property={p} />)}
+        </div>
+      </Section>
+
+      {/* Quick links */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <QuickLink to="/pg-hostels" Icon={GraduationCap} title="PG / Hostels" hi="पीजी और हॉस्टल" desc="Affordable stays for students in Patna" />
+          <QuickLink to="/new-projects" Icon={Building2} title="New Projects" hi="नई परियोजनाएं" desc="Upcoming builder projects across Bihar" />
+          <QuickLink to="/emi-calculator" Icon={Calculator} title="EMI Calculator" hi="ईएमआई कैलकुलेटर" desc="Plan your home loan in seconds" />
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
+        <div className="bg-saffron rounded-3xl p-8 md:p-12 text-white relative overflow-hidden">
+          <div className="absolute -top-24 -right-24 size-72 rounded-full bg-white/10" />
+          <div className="absolute -bottom-16 -left-16 size-56 rounded-full bg-black/10" />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h2 className="text-2xl md:text-4xl font-bold leading-tight">Have a property to sell or rent?</h2>
+              <p className="font-hindi text-white/90 mt-1">क्या आपके पास बेचने या किराए पर देने के लिए संपत्ति है?</p>
+              <p className="mt-3 text-white/90 max-w-md">Post your listing in 2 minutes. Reach 5 lakh+ buyers across Bihar. 100% Free.</p>
+            </div>
+            <Button asChild size="lg" className="bg-navy hover:bg-navy-light text-white rounded-full px-8 h-14 text-base self-start md:self-center">
+              <Link to="/post-property">Post Property FREE <ArrowRight className="ml-2 size-4" /></Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }
 
-function Index() {
-  return <PlaceholderIndex />;
+function Section({ eyebrow, title, subtitle, action, children }: { eyebrow: string; title: string; subtitle?: string; action?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <div className="flex flex-wrap justify-between items-end gap-4 mb-8">
+        <div>
+          <span className="text-saffron text-sm font-bold uppercase tracking-widest">{eyebrow}</span>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy mt-1">{title}</h2>
+          {subtitle && <p className="text-muted-foreground text-sm mt-1">{subtitle}</p>}
+        </div>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function QuickLink({ to, Icon, title, hi, desc }: { to: string; Icon: typeof GraduationCap; title: string; hi: string; desc: string }) {
+  return (
+    <Link to={to} className="group bg-card border rounded-2xl p-6 hover:shadow-elegant hover:border-saffron/30 transition-all flex items-start gap-4">
+      <div className="size-12 rounded-xl bg-navy text-white grid place-items-center group-hover:bg-saffron transition-colors shrink-0">
+        <Icon className="size-6" />
+      </div>
+      <div>
+        <h3 className="font-bold text-navy">{title}</h3>
+        <p className="text-[11px] font-hindi text-saffron">{hi}</p>
+        <p className="text-sm text-muted-foreground mt-1">{desc}</p>
+      </div>
+    </Link>
+  );
 }
