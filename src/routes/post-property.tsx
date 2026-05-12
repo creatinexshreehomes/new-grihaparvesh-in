@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { BHK_OPTIONS, BIHAR_DISTRICTS, FURNISHING, PROPERTY_TYPES } from "@/lib/bihar-data";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/use-auth";
 
 export const Route = createFileRoute("/post-property")({
   head: () => ({ meta: [{ title: "Post Property FREE — BiharGhar" }, { name: "description", content: "List your Bihar property in 5 easy steps. Free forever, zero brokerage." }] }),
@@ -25,11 +27,14 @@ const STEPS = [
 
 function PostPropertyPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [step, setStep] = useState(1);
+  const [submitting, setSubmitting] = useState(false);
   const [data, setData] = useState({
     category: "Residential", type: "Flat / Apartment", purpose: "Sell",
     district: "Patna", city: "Patna", locality: "", pincode: "",
     price: "", area: "", bhk: "2 BHK", floor: "", furnishing: "Unfurnished",
+    description: "",
     photos: [] as string[],
     name: "", phone: "", email: "",
   });
@@ -37,10 +42,41 @@ function PostPropertyPage() {
 
   const next = () => setStep((s) => Math.min(5, s + 1));
   const prev = () => setStep((s) => Math.max(1, s - 1));
-  const submit = () => {
+  const submit = async () => {
     if (!data.name || !data.phone) return toast.error("Name and phone required");
-    toast.success("Property listed successfully! It will appear after verification.");
-    setTimeout(() => navigate({ to: "/dashboard" }), 1200);
+    if (!user) {
+      toast.error("Please log in to post a property");
+      navigate({ to: "/login" });
+      return;
+    }
+    setSubmitting(true);
+    const typeMap: Record<string, string> = {
+      "Flat / Apartment": "flat", "Independent House": "house", "Villa": "villa",
+      "Plot / Land": "plot", "Commercial Shop": "shop", "Office Space": "office",
+      "PG / Hostel": "pg", "Agricultural Land": "farm",
+    };
+    const purposeMap: Record<string, string> = { Sell: "buy", Rent: "rent", PG: "pg" };
+    const furnMap: Record<string, string> = { "Unfurnished": "unfurnished", "Semi-furnished": "semi", "Fully Furnished": "furnished" };
+    const bhkNum = parseInt(data.bhk) || null;
+    const { data: ins, error } = await supabase.from("properties").insert({
+      user_id: user.id,
+      title: `${data.bhk} ${data.type} in ${data.locality || data.city}`,
+      description: data.description || null,
+      purpose: purposeMap[data.purpose] || "buy",
+      type: typeMap[data.type] || "flat",
+      district: data.district, city: data.city, locality: data.locality || null, pincode: data.pincode || null,
+      price: Number(data.price) || 0,
+      area_sqft: Number(data.area) || null,
+      bhk: bhkNum,
+      furnishing: furnMap[data.furnishing] || "unfurnished",
+      contact_name: data.name, contact_phone: data.phone,
+      posted_by: "owner",
+    }).select("id").single();
+    setSubmitting(false);
+    if (error) return toast.error(error.message);
+    toast.success("Property listed successfully!");
+    if (ins?.id) navigate({ to: "/property/$id", params: { id: ins.id } });
+    else navigate({ to: "/dashboard" });
   };
 
   return (
