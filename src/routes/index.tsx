@@ -5,8 +5,12 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SearchBar } from "@/components/SearchBar";
 import { PropertyCard } from "@/components/PropertyCard";
-import { POPULAR_CITIES, PROPERTIES } from "@/lib/bihar-data";
+import { POPULAR_CITIES } from "@/lib/bihar-data";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import type { DBProperty } from "@/lib/property-helpers";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,8 +23,15 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const featured = PROPERTIES.filter((p) => p.featured);
-  const recent = PROPERTIES.slice(0, 8);
+  const [featured, setFeatured] = useState<DBProperty[]>([]);
+  const [recent, setRecent] = useState<DBProperty[]>([]);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    Promise.all([
+      supabase.from("properties").select("*").eq("status", "active").eq("featured", true).limit(6),
+      supabase.from("properties").select("*").eq("status", "active").order("created_at", { ascending: false }).limit(8),
+    ]).then(([f, r]) => { setFeatured(f.data || []); setRecent(r.data || []); setLoading(false); });
+  }, []);
 
   return (
     <div className="min-h-screen bg-paper">
