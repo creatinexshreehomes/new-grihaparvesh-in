@@ -71,7 +71,7 @@ function PropertyPage() {
                 <ChevronRight className="size-5" />
               </button>
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-                {property.gallery.map((_, i) => (
+                {property.gallery.map((_: string, i: number) => (
                   <button key={i} onClick={() => setImgIdx(i)}
                     className={`h-1.5 rounded-full transition-all ${i === imgIdx ? "w-8 bg-saffron" : "w-2 bg-white/60"}`} />
                 ))}
@@ -124,7 +124,7 @@ function PropertyPage() {
             {/* Amenities */}
             <Section title="Amenities">
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {property.amenities.map((a) => {
+                {property.amenities.map((a: string) => {
                   const Icon = AMENITY_ICONS[a] || ShieldCheck;
                   return (
                     <div key={a} className="flex items-center gap-3 bg-card border rounded-xl p-3">
