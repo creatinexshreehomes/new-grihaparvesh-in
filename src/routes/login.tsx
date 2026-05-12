@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: "Login — BiharGhar" }] }),
@@ -15,12 +16,36 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   const navigate = useNavigate();
   const [tab, setTab] = useState<"signup" | "login">("login");
-  const [mode, setMode] = useState<"email" | "phone">("email");
+  const [data, setData] = useState({ name: "", email: "", password: "", phone: "", role: "buyer" });
+  const [busy, setBusy] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success(`${tab === "login" ? "Logged in" : "Account created"} successfully!`);
-    setTimeout(() => navigate({ to: "/dashboard" }), 800);
+    setBusy(true);
+    try {
+      if (tab === "signup") {
+        const { error } = await supabase.auth.signUp({
+          email: data.email,
+          password: data.password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/dashboard`,
+            data: { name: data.name, phone: data.phone, role: data.role },
+          },
+        });
+        if (error) throw error;
+        toast.success("Account created! Check your email to confirm, then log in.");
+        setTab("login");
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email: data.email, password: data.password });
+        if (error) throw error;
+        toast.success("Welcome back!");
+        navigate({ to: "/dashboard" });
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Something went wrong");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -39,26 +64,27 @@ function LoginPage() {
             <button onClick={() => setTab("signup")} className={`py-2 rounded-md text-sm font-semibold ${tab === "signup" ? "bg-card shadow-sm" : ""}`}>Sign Up</button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 mb-4">
-            <button onClick={() => setMode("email")} className={`py-2 rounded-lg border text-xs font-semibold ${mode === "email" ? "bg-saffron text-white border-saffron" : ""}`}>Email</button>
-            <button onClick={() => setMode("phone")} className={`py-2 rounded-lg border text-xs font-semibold ${mode === "phone" ? "bg-saffron text-white border-saffron" : ""}`}>Phone OTP</button>
-          </div>
-
           <form onSubmit={submit} className="space-y-4">
-            {tab === "signup" && (<div><Label>Full Name</Label><Input className="mt-1.5" required /></div>)}
-            {mode === "email" ? (
+            {tab === "signup" && (
               <>
-                <div><Label>Email</Label><Input type="email" className="mt-1.5" required /></div>
-                <div><Label>Password</Label><Input type="password" className="mt-1.5" required /></div>
-              </>
-            ) : (
-              <>
-                <div><Label>Phone Number</Label><Input type="tel" placeholder="+91" className="mt-1.5" required /></div>
-                <Button type="button" variant="outline" className="w-full">Send OTP</Button>
-                <div><Label>Enter OTP</Label><Input className="mt-1.5" placeholder="6-digit code" /></div>
+                <div><Label>Full Name</Label><Input className="mt-1.5" required value={data.name} onChange={(e) => setData({ ...data, name: e.target.value })} /></div>
+                <div><Label>Phone</Label><Input className="mt-1.5" placeholder="+91" value={data.phone} onChange={(e) => setData({ ...data, phone: e.target.value })} /></div>
+                <div>
+                  <Label>I am a</Label>
+                  <select value={data.role} onChange={(e) => setData({ ...data, role: e.target.value })} className="w-full mt-1.5 px-3 py-2 rounded-md border bg-background">
+                    <option value="buyer">Buyer</option>
+                    <option value="seller">Seller / Owner</option>
+                    <option value="agent">Agent</option>
+                    <option value="builder">Builder</option>
+                  </select>
+                </div>
               </>
             )}
-            <Button type="submit" className="w-full bg-saffron hover:bg-saffron-dark text-white h-11">{tab === "login" ? "Login" : "Create Account"}</Button>
+            <div><Label>Email</Label><Input type="email" className="mt-1.5" required value={data.email} onChange={(e) => setData({ ...data, email: e.target.value })} /></div>
+            <div><Label>Password</Label><Input type="password" className="mt-1.5" required minLength={6} value={data.password} onChange={(e) => setData({ ...data, password: e.target.value })} /></div>
+            <Button type="submit" disabled={busy} className="w-full bg-saffron hover:bg-saffron-dark text-white h-11">
+              {busy ? "Please wait…" : tab === "login" ? "Login" : "Create Account"}
+            </Button>
           </form>
 
           <p className="text-center text-xs text-muted-foreground mt-6">
