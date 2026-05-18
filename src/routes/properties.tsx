@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Map, SlidersHorizontal, Bell } from "lucide-react";
+import { Map as MapIcon, SlidersHorizontal, Bell } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Header } from "@/components/Header";
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/properties")({
   }),
   head: () => ({
     meta: [
-      { title: "Properties in Bihar — Buy, Rent, Commercial | BiharGhar" },
+      { title: "Properties in Bihar — Buy, Rent, Commercial | Grihaparvesh" },
       { name: "description", content: "Browse all verified property listings across Bihar — flats, houses, villas, plots and commercial spaces." },
     ],
   }),
@@ -201,7 +201,7 @@ function PropertiesPage() {
                   <option value="low">Price: Low → High</option>
                   <option value="high">Price: High → Low</option>
                 </select>
-                <Button variant="outline" size="sm" onClick={() => toast.info("Map view coming soon!")}><Map className="size-4 mr-1" /> Map</Button>
+                <Button variant="outline" size="sm" onClick={() => toast.info("Map view coming soon!")}><MapIcon className="size-4 mr-1" /> Map</Button>
               </div>
             </div>
 

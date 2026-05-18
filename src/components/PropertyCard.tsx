@@ -13,7 +13,7 @@ export function PropertyCard({ property }: { property: DBProperty }) {
   const { user } = useAuth();
   const [saved, setSaved] = useState(false);
   const img = property.images?.[0] || FALLBACK_IMG;
-  const wa = waLink(property.contact_phone, `Hi, I'm interested in your property: ${property.title} (BiharGhar listing #${property.id.slice(0, 8)})`);
+  const wa = waLink(property.contact_phone, `Hi, I'm interested in your property: ${property.title} (Grihaparvesh listing #${property.id.slice(0, 8)})`);
   const flood = floodBadge(property.flood_risk);
 
   const toggleSave = async (e: React.MouseEvent) => {

@@ -15,7 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "BiharGhar — Find Your Dream Home in Bihar | Verified Listings" },
+      { title: "Grihaparvesh — Find Your Dream Home in Bihar | Verified Listings" },
       { name: "description", content: "Browse 50,000+ verified properties across Patna, Gaya, Muzaffarpur, Bhagalpur. Buy, rent or post your property free." },
     ],
   }),
@@ -117,9 +117,9 @@ function HomePage() {
       {/* Why Us */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="text-center mb-14">
-          <span className="text-saffron text-sm font-bold uppercase tracking-widest">Why BiharGhar?</span>
+          <span className="text-saffron text-sm font-bold uppercase tracking-widest">Why Grihaparvesh?</span>
           <h2 className="text-3xl md:text-4xl font-bold text-navy mt-2">Built for Bihar, by locals who know</h2>
-          <p className="text-muted-foreground mt-2 font-hindi text-sm">क्यों चुनें बिहार घर?</p>
+          <p className="text-muted-foreground mt-2 font-hindi text-sm">क्यों चुनें गृहप्रवेश?</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {[
