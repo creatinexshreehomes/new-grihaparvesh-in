@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Slider } from "@/components/ui/slider";
 
 export const Route = createFileRoute("/emi-calculator")({
-  head: () => ({ meta: [{ title: "Home Loan EMI Calculator — BiharGhar" }, { name: "description", content: "Calculate your home loan EMI instantly. Plan your property purchase in Bihar." }] }),
+  head: () => ({ meta: [{ title: "Home Loan EMI Calculator — Grihaparvesh" }, { name: "description", content: "Calculate your home loan EMI instantly. Plan your property purchase in Bihar." }] }),
   component: EMI,
 });
 

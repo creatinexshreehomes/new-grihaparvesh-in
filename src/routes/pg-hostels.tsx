@@ -9,7 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { DBProperty } from "@/lib/property-helpers";
 
 export const Route = createFileRoute("/pg-hostels")({
-  head: () => ({ meta: [{ title: "PG & Hostels in Bihar — BiharGhar" }, { name: "description", content: "Affordable PG accommodations and hostels for students and professionals in Patna, Gaya and across Bihar." }] }),
+  head: () => ({ meta: [{ title: "PG & Hostels in Bihar — Grihaparvesh" }, { name: "description", content: "Affordable PG accommodations and hostels for students and professionals in Patna, Gaya and across Bihar." }] }),
   component: PgPage,
 });
 

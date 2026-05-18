@@ -9,7 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { DBProperty } from "@/lib/property-helpers";
 
 export const Route = createFileRoute("/new-projects")({
-  head: () => ({ meta: [{ title: "New Projects in Bihar — BiharGhar" }, { name: "description", content: "Discover upcoming and ready-to-move builder projects across Bihar." }] }),
+  head: () => ({ meta: [{ title: "New Projects in Bihar — Grihaparvesh" }, { name: "description", content: "Discover upcoming and ready-to-move builder projects across Bihar." }] }),
   component: NewProjectsPage,
 });
 

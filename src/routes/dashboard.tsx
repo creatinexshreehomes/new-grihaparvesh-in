@@ -12,7 +12,7 @@ import { useAuth } from "@/lib/use-auth";
 import type { DBProperty } from "@/lib/property-helpers";
 
 export const Route = createFileRoute("/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard — BiharGhar" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — Grihaparvesh" }] }),
   component: Dashboard,
 });
 

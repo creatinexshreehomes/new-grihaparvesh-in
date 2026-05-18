@@ -26,7 +26,7 @@ export const Route = createFileRoute("/properties")({
   }),
   head: () => ({
     meta: [
-      { title: "Properties in Bihar — Buy, Rent, Commercial | BiharGhar" },
+      { title: "Properties in Bihar — Buy, Rent, Commercial | Grihaparvesh" },
       { name: "description", content: "Browse all verified property listings across Bihar — flats, houses, villas, plots and commercial spaces." },
     ],
   }),

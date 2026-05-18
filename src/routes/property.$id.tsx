@@ -14,7 +14,7 @@ import { useAuth } from "@/lib/use-auth";
 import { bhkLabel, floodBadge, formatPrice, typeLabel, waLink, type DBProperty } from "@/lib/property-helpers";
 
 export const Route = createFileRoute("/property/$id")({
-  head: () => ({ meta: [{ title: "Property Details — BiharGhar" }] }),
+  head: () => ({ meta: [{ title: "Property Details — Grihaparvesh" }] }),
   component: PropertyDetail,
 });
 
@@ -191,7 +191,7 @@ function PropertyDetail() {
           {/* Share */}
           <div className="bg-card border rounded-2xl p-6 mt-4 flex items-center gap-3">
             <span className="font-semibold text-navy">Share:</span>
-            <a href={waLink(property.contact_phone, `Check out this property on BiharGhar: ${property.title}`)}
+            <a href={waLink(property.contact_phone, `Check out this property on Grihaparvesh: ${property.title}`)}
                target="_blank" rel="noopener" className="px-3 py-1.5 rounded-lg bg-success/10 text-success text-sm font-semibold">WhatsApp</a>
             <button onClick={() => { navigator.clipboard.writeText(window.location.href); toast.success("Link copied!"); }}
                     className="px-3 py-1.5 rounded-lg bg-muted text-foreground text-sm font-semibold inline-flex items-center gap-1">

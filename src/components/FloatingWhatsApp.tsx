@@ -1,5 +1,5 @@
 export function FloatingWhatsApp() {
-  const url = `https://wa.me/916122201100?text=${encodeURIComponent("Hello BiharGhar, I need help finding a property")}`;
+  const url = `https://wa.me/916122201100?text=${encodeURIComponent("Hello Grihaparvesh, I need help finding a property")}`;
   return (
     <a
       href={url}

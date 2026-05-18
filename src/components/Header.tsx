@@ -30,8 +30,8 @@ export function Header() {
               ब
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="text-lg font-bold tracking-tight text-navy">BiharGhar</span>
-              <span className="text-[10px] font-hindi text-saffron -mt-0.5">बिहार घर</span>
+              <span className="text-lg font-bold tracking-tight text-navy">Grihaparvesh</span>
+              <span className="text-[10px] font-hindi text-saffron -mt-0.5">गृहप्रवेश</span>
             </div>
           </Link>
 

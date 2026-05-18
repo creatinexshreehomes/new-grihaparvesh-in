@@ -13,7 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 
 export const Route = createFileRoute("/post-property")({
-  head: () => ({ meta: [{ title: "Post Property FREE — BiharGhar" }, { name: "description", content: "List your Bihar property in 5 easy steps. Free forever, zero brokerage." }] }),
+  head: () => ({ meta: [{ title: "Post Property FREE — Grihaparvesh" }, { name: "description", content: "List your Bihar property in 5 easy steps. Free forever, zero brokerage." }] }),
   component: PostPropertyPage,
 });
 

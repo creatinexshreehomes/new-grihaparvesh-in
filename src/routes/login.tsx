@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Login — BiharGhar" }] }),
+  head: () => ({ meta: [{ title: "Login — Grihaparvesh" }] }),
   component: LoginPage,
 });
 

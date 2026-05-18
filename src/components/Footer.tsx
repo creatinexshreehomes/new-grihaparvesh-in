@@ -9,8 +9,8 @@ export function Footer() {
           <div className="flex items-center gap-2 mb-4">
             <div className="size-9 bg-saffron rounded-lg grid place-items-center font-bold">ब</div>
             <div>
-              <div className="font-bold text-lg">BiharGhar</div>
-              <div className="text-[10px] font-hindi text-saffron -mt-1">बिहार घर</div>
+              <div className="font-bold text-lg">Grihaparvesh</div>
+              <div className="text-[10px] font-hindi text-saffron -mt-1">गृहप्रवेश</div>
             </div>
           </div>
           <p className="text-sm text-white/60 leading-relaxed mb-4 max-w-sm">
@@ -53,13 +53,13 @@ export function Footer() {
           <ul className="space-y-3 text-sm text-white/60">
             <li className="flex items-start gap-2"><MapPin className="size-4 mt-0.5 shrink-0 text-saffron" /><span>Maurya Lok Complex, Dak Bungalow Rd, Patna 800001</span></li>
             <li className="flex items-center gap-2"><Phone className="size-4 text-saffron" /><span>+91 612 2201 100</span></li>
-            <li className="flex items-center gap-2"><Mail className="size-4 text-saffron" /><span>support@biharghar.in</span></li>
+            <li className="flex items-center gap-2"><Mail className="size-4 text-saffron" /><span>support@grihaparvesh.in</span></li>
           </ul>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between text-xs text-white/50 gap-3">
-        <p>© 2026 BiharGhar Properties Pvt Ltd. All rights reserved. <span className="font-hindi">सभी अधिकार सुरक्षित।</span></p>
+        <p>© 2026 Grihaparvesh Properties Pvt Ltd. All rights reserved. <span className="font-hindi">सभी अधिकार सुरक्षित।</span></p>
         <div className="flex gap-5"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a></div>
       </div>
     </footer>
