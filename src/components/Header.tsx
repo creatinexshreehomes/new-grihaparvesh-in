@@ -11,9 +11,9 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex justify-between items-center">
           <div className="hidden sm:flex items-center gap-3 opacity-80">
             <Phone className="size-3" />
-            <span>+91 612 2201 100</span>
+            <span>+91 84349 45045</span>
             <span className="opacity-40">|</span>
-            <span>Helpline (Patna, Bihar)</span>
+            <span>Patna Helpline | grihaparvesh.in</span>
           </div>
           <div className="flex gap-3 ml-auto">
             <button className="opacity-70 hover:opacity-100 font-hindi">हिन्दी</button>
@@ -27,11 +27,11 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center gap-4">
           <Link to="/" className="flex items-center gap-2 shrink-0">
             <div className="size-10 bg-saffron rounded-lg grid place-items-center text-white font-bold text-xl shadow-elegant">
-              ब
+              गृ
             </div>
             <div className="flex flex-col leading-tight">
               <span className="text-lg font-bold tracking-tight text-navy">Grihaparvesh</span>
-              <span className="text-[10px] font-hindi text-saffron -mt-0.5">गृहप्रवेश</span>
+              <span className="text-[10px] font-hindi text-saffron -mt-0.5">Apna Ghar, Apna Bihar</span>
             </div>
           </Link>
 

@@ -1,12 +1,12 @@
 export function FloatingWhatsApp() {
-  const url = `https://wa.me/916122201100?text=${encodeURIComponent("Hello Grihaparvesh, I need help finding a property")}`;
+  const url = `https://wa.me/918434945045?text=${encodeURIComponent("Hello Grihaparvesh, I need help finding a property")}`;
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 size-14 rounded-full grid place-items-center shadow-elegant hover:scale-110 transition-transform"
+      className="fixed bottom-5 right-5 z-50 size-14 rounded-full grid place-items-center shadow-elegant hover:scale-110 transition-transform animate-pulse"
       style={{ background: "#25D366" }}
     >
       <svg viewBox="0 0 24 24" className="size-7 text-white" fill="currentColor">

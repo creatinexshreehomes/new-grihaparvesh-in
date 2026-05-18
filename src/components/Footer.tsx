@@ -7,14 +7,14 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-5 gap-8">
         <div className="col-span-2">
           <div className="flex items-center gap-2 mb-4">
-            <div className="size-9 bg-saffron rounded-lg grid place-items-center font-bold">ब</div>
+            <div className="size-9 bg-saffron rounded-lg grid place-items-center font-bold">गृ</div>
             <div>
               <div className="font-bold text-lg">Grihaparvesh</div>
-              <div className="text-[10px] font-hindi text-saffron -mt-1">गृहप्रवेश</div>
+              <div className="text-[10px] text-saffron -mt-1">Apna Ghar, Apna Bihar</div>
             </div>
           </div>
           <p className="text-sm text-white/60 leading-relaxed mb-4 max-w-sm">
-            Bihar's most trusted real estate portal. Find verified properties across 38 districts —
+            Bihar's most trusted real estate portal — grihaparvesh.in. Find verified properties across 38 districts,
             from Patna apartments to Gaya plots.
           </p>
           <div className="flex gap-3">
@@ -52,7 +52,7 @@ export function Footer() {
           <h4 className="font-semibold mb-4 text-sm">Contact</h4>
           <ul className="space-y-3 text-sm text-white/60">
             <li className="flex items-start gap-2"><MapPin className="size-4 mt-0.5 shrink-0 text-saffron" /><span>Maurya Lok Complex, Dak Bungalow Rd, Patna 800001</span></li>
-            <li className="flex items-center gap-2"><Phone className="size-4 text-saffron" /><span>+91 612 2201 100</span></li>
+            <li className="flex items-center gap-2"><Phone className="size-4 text-saffron" /><span>+91 84349 45045</span></li>
             <li className="flex items-center gap-2"><Mail className="size-4 text-saffron" /><span>support@grihaparvesh.in</span></li>
           </ul>
         </div>
