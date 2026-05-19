@@ -4,11 +4,14 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { AnimatePresence } from "framer-motion";
 import { Toaster } from "sonner";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { ScrollProgress, PageTransition } from "@/components/motion/primitives";
 
 import appCss from "../styles.css?url";
 
@@ -117,10 +120,16 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const location = useRouterState({ select: (s) => s.location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <ScrollProgress />
+      <AnimatePresence mode="wait">
+        <PageTransition key={location}>
+          <Outlet />
+        </PageTransition>
+      </AnimatePresence>
       <FloatingWhatsApp />
       <Toaster richColors position="top-right" />
     </QueryClientProvider>
