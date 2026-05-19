@@ -20,7 +20,7 @@ export function Footer() {
         <motion.div variants={colVariants} className="col-span-2">
           <div className="flex items-center gap-2 mb-4">
             <div className="size-9 bg-saffron rounded-lg grid place-items-center font-bold">गृ</div>
-            <motion.div variants={colVariants}>
+            <div>
               <div className="font-bold text-lg">Grihaparvesh</div>
               <div className="text-[10px] text-saffron -mt-1">Apna Ghar, Apna Bihar</div>
             </div>
