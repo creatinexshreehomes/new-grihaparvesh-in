@@ -66,13 +66,16 @@ export function PropertyCard({ property }: { property: DBProperty }) {
             <span className="bg-saffron text-white px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm">Featured</span>
           )}
         </div>
-        <button
+        <motion.button
           onClick={toggleSave}
           aria-label="Save"
+          key={heartPop}
+          animate={reduce ? undefined : { scale: heartPop ? [1, 1.4, 1] : 1 }}
+          transition={{ type: "spring", stiffness: 400, damping: 15 }}
           className="absolute top-3 right-3 size-9 rounded-full bg-white/90 backdrop-blur grid place-items-center hover:bg-white transition-colors"
         >
-          <Heart className={`size-4 ${saved ? "fill-saffron text-saffron" : "text-navy"}`} />
-        </button>
+          <Heart className={`size-4 transition-colors ${saved ? "fill-red-500 text-red-500" : "text-navy"}`} />
+        </motion.button>
         <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-4">
           <div className="text-2xl font-bold text-white drop-shadow">{formatPrice(property)}</div>
           <div className="text-[10px] uppercase tracking-wider text-white/70">Posted by {property.posted_by}</div>
@@ -113,6 +116,6 @@ export function PropertyCard({ property }: { property: DBProperty }) {
           </a>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
