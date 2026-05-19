@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { BedDouble, Heart, MapPin, Maximize, ShieldCheck, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,12 +13,15 @@ const FALLBACK_IMG = "https://images.unsplash.com/photo-1568605114967-8130f3a369
 export function PropertyCard({ property }: { property: DBProperty }) {
   const { user } = useAuth();
   const [saved, setSaved] = useState(false);
+  const [heartPop, setHeartPop] = useState(0);
+  const reduce = useReducedMotion();
   const img = property.images?.[0] || FALLBACK_IMG;
   const wa = waLink(property.contact_phone, `Hi, I'm interested in your property: ${property.title} (Grihaparvesh listing #${property.id.slice(0, 8)})`);
   const flood = floodBadge(property.flood_risk);
 
   const toggleSave = async (e: React.MouseEvent) => {
     e.preventDefault();
+    setHeartPop((n) => n + 1);
     if (!user) {
       toast.error("Please log in to save properties");
       return;
@@ -35,14 +39,22 @@ export function PropertyCard({ property }: { property: DBProperty }) {
   };
 
   return (
-    <article className="group bg-card rounded-2xl overflow-hidden border hover:shadow-elegant transition-all duration-300 flex flex-col">
-      <Link to="/property/$id" params={{ id: property.id }} className="relative block">
-        <img
+    <motion.article
+      whileHover={reduce ? undefined : { y: -6, boxShadow: "0 20px 48px rgba(30, 58, 47, 0.14)" }}
+      transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+      style={{ willChange: "transform" }}
+      className="group bg-card rounded-2xl overflow-hidden border flex flex-col"
+    >
+      <Link to="/property/$id" params={{ id: property.id }} className="relative block overflow-hidden">
+        <motion.img
           src={img}
           alt={property.title}
           loading="lazy"
           onError={(e) => { (e.currentTarget as HTMLImageElement).src = FALLBACK_IMG; }}
-          className="w-full aspect-[4/3] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+          whileHover={reduce ? undefined : { scale: 1.06 }}
+          transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+          className="w-full aspect-[4/3] object-cover"
+          style={{ willChange: "transform" }}
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {property.verified && (
