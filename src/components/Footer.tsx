@@ -1,10 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { motion } from "framer-motion";
+
+const colVariants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as any } },
+};
 
 export function Footer() {
   return (
     <footer className="bg-[oklch(0.15_0.03_257)] text-white pt-16 pb-8 mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-5 gap-8">
+      <motion.div
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-80px" }}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-5 gap-8"
+      >
         <div className="col-span-2">
           <div className="flex items-center gap-2 mb-4">
             <div className="size-9 bg-saffron rounded-lg grid place-items-center font-bold">गृ</div>
