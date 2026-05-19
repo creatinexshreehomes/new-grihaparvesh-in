@@ -17,10 +17,10 @@ export function Footer() {
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
         className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-5 gap-8"
       >
-        <div className="col-span-2">
+        <motion.div variants={colVariants} className="col-span-2">
           <div className="flex items-center gap-2 mb-4">
             <div className="size-9 bg-saffron rounded-lg grid place-items-center font-bold">गृ</div>
-            <div>
+            <motion.div variants={colVariants}>
               <div className="font-bold text-lg">Grihaparvesh</div>
               <div className="text-[10px] text-saffron -mt-1">Apna Ghar, Apna Bihar</div>
             </div>
@@ -38,7 +38,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div>
+        <motion.div variants={colVariants}>
           <h4 className="font-semibold mb-4 text-sm">Popular Cities</h4>
           <ul className="space-y-2 text-sm text-white/60">
             <li><Link to="/properties" search={{ city: "Patna" }} className="hover:text-saffron">Patna Properties</Link></li>
@@ -49,7 +49,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <motion.div variants={colVariants}>
           <h4 className="font-semibold mb-4 text-sm">Quick Links</h4>
           <ul className="space-y-2 text-sm text-white/60">
             <li><Link to="/post-property" className="hover:text-saffron">Post Property Free</Link></li>
@@ -60,7 +60,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <motion.div variants={colVariants}>
           <h4 className="font-semibold mb-4 text-sm">Contact</h4>
           <ul className="space-y-3 text-sm text-white/60">
             <li className="flex items-start gap-2"><MapPin className="size-4 mt-0.5 shrink-0 text-saffron" /><span>Maurya Lok Complex, Dak Bungalow Rd, Patna 800001</span></li>
