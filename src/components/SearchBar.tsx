@@ -1,6 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { BIHAR_DISTRICTS, BUDGET_RANGES, PROPERTY_TYPES } from "@/lib/bihar-data";
 import { Button } from "@/components/ui/button";
 
@@ -16,16 +17,33 @@ export function SearchBar() {
   const [city, setCity] = useState("Patna");
   const [type, setType] = useState(PROPERTY_TYPES[0]);
   const [budget, setBudget] = useState(BUDGET_RANGES[1]);
+  const [focused, setFocused] = useState(false);
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl ring-1 ring-black/5 p-2">
+    <motion.div
+      animate={{ scale: focused ? 1.01 : 1, boxShadow: focused ? "0 30px 70px rgba(0,0,0,0.18)" : "0 25px 50px rgba(0,0,0,0.12)" }}
+      transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      className="bg-white rounded-2xl ring-1 ring-black/5 p-2"
+      style={{ willChange: "transform" }}
+    >
       <div className="flex gap-1 mb-2 border-b">
         {TABS.map((t) => (
-          <button key={t.id} onClick={() => setTab(t.id)}
-            className={`px-5 py-3 text-sm font-bold transition-colors relative ${tab === t.id ? "text-saffron" : "text-muted-foreground hover:text-foreground"}`}>
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            className={`px-5 py-3 text-sm font-bold transition-colors relative ${tab === t.id ? "text-saffron" : "text-muted-foreground hover:text-foreground"}`}
+          >
             {t.label}
             <span className="hidden sm:inline ml-1 text-xs opacity-60 font-hindi font-normal">{t.hi}</span>
-            {tab === t.id && <span className="absolute -bottom-px inset-x-2 h-0.5 bg-saffron rounded-full" />}
+            {tab === t.id && (
+              <motion.span
+                layoutId="search-active-tab"
+                className="absolute -bottom-px inset-x-2 h-0.5 bg-saffron rounded-full"
+                transition={{ type: "spring", stiffness: 500, damping: 35 }}
+              />
+            )}
           </button>
         ))}
       </div>
@@ -45,12 +63,18 @@ export function SearchBar() {
             {BUDGET_RANGES.map((b) => <option key={b}>{b}</option>)}
           </select>
         </Field>
-        <Button size="lg" onClick={() => navigate({ to: "/properties", search: { category: tab, city, type, budget } })}
-          className="bg-saffron hover:bg-saffron-dark text-white px-8 h-full min-h-12 rounded-xl font-bold">
-          <Search className="size-4 mr-2" /> Search
-        </Button>
+        <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.15 }}>
+          <Button
+            size="lg"
+            onClick={() => navigate({ to: "/properties", search: { category: tab, city, type, budget } })}
+            className="relative overflow-hidden bg-saffron hover:bg-saffron-dark text-white px-8 h-full min-h-12 w-full rounded-xl font-bold group"
+          >
+            <span className="relative z-10 inline-flex items-center"><Search className="size-4 mr-2" /> Search</span>
+            <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+          </Button>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

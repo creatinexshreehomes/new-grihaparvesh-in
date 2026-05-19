@@ -4,11 +4,14 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { AnimatePresence } from "framer-motion";
 import { Toaster } from "sonner";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { ScrollProgress, PageTransition } from "@/components/motion/primitives";
 
 import appCss from "../styles.css?url";
 
