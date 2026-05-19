@@ -1,5 +1,18 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, BedDouble, CheckCircle2, MapPin, Maximize, Phone, Share2, ShieldCheck, Sparkles } from "lucide-react";
+"use client";
+
+import Link from "next/link";
+import { useRouter, useParams } from "next/navigation";
+import {
+  ArrowLeft,
+  BedDouble,
+  CheckCircle2,
+  MapPin,
+  Maximize,
+  Phone,
+  Share2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Header } from "@/components/Header";
@@ -11,39 +24,49 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
-import { bhkLabel, floodBadge, formatPrice, typeLabel, waLink, type DBProperty } from "@/lib/property-helpers";
-
-export const Route = createFileRoute("/property/$id")({
-  head: () => ({ meta: [{ title: "Property Details — Grihaparvesh" }] }),
-  component: PropertyDetail,
-});
+import {
+  bhkLabel,
+  floodBadge,
+  formatPrice,
+  typeLabel,
+  waLink,
+  type DBProperty,
+} from "@/lib/property-helpers";
 
 const FALLBACK = "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200";
 
-function PropertyDetail() {
-  const { id } = Route.useParams();
-  const navigate = useNavigate();
+export default function PropertyDetail() {
+  const { id } = useParams<{ id: string }>();
+  const router = useRouter();
   const { user } = useAuth();
   const [property, setProperty] = useState<DBProperty | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeImg, setActiveImg] = useState(0);
 
   useEffect(() => {
+    if (!id) return;
     setLoading(true);
-    supabase.from("properties").select("*").eq("id", id).maybeSingle().then(({ data, error }) => {
-      if (error) toast.error(error.message);
-      setProperty(data);
-      setLoading(false);
-      if (data) {
-        supabase.rpc("increment_views", { prop_id: id });
-        // Recently viewed
-        try {
-          const recent = JSON.parse(localStorage.getItem("recently_viewed") || "[]") as string[];
-          const next = [id, ...recent.filter((x) => x !== id)].slice(0, 5);
-          localStorage.setItem("recently_viewed", JSON.stringify(next));
-        } catch {/* ignore */}
-      }
-    });
+    supabase
+      .from("properties")
+      .select("*")
+      .eq("id", id)
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (error) toast.error(error.message);
+        setProperty(data);
+        setLoading(false);
+        if (data) {
+          supabase.rpc("increment_views", { prop_id: id });
+          // Recently viewed
+          try {
+            const recent = JSON.parse(localStorage.getItem("recently_viewed") || "[]") as string[];
+            const next = [id, ...recent.filter((x) => x !== id)].slice(0, 5);
+            localStorage.setItem("recently_viewed", JSON.stringify(next));
+          } catch {
+            /* ignore */
+          }
+        }
+      });
   }, [id]);
 
   if (loading) {
@@ -66,7 +89,10 @@ function PropertyDetail() {
         <Header />
         <div className="max-w-2xl mx-auto px-4 py-20 text-center">
           <h1 className="text-2xl font-bold text-navy">Property not found</h1>
-          <Button className="mt-6 bg-saffron hover:bg-saffron-dark text-white" onClick={() => navigate({ to: "/properties", search: {} })}>
+          <Button
+            className="mt-6 bg-saffron hover:bg-saffron-dark text-white"
+            onClick={() => router.push("/properties")}
+          >
             <ArrowLeft className="size-4 mr-2" /> Back to listings
           </Button>
         </div>
@@ -84,9 +110,15 @@ function PropertyDetail() {
 
       {/* Breadcrumbs */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 text-xs text-muted-foreground">
-        <Link to="/" className="hover:text-saffron">Home</Link> ›{" "}
-        <Link to="/properties" search={{ city: property.city }} className="hover:text-saffron">{property.city}</Link> ›{" "}
-        <span className="capitalize">{property.purpose}</span> › <span className="text-navy font-semibold">{property.title}</span>
+        <Link href="/" className="hover:text-saffron">
+          Home
+        </Link>{" "}
+        ›{" "}
+        <Link href={`/properties?city=${property.city}`} className="hover:text-saffron">
+          {property.city}
+        </Link>{" "}
+        › <span className="capitalize">{property.purpose}</span> ›{" "}
+        <span className="text-navy font-semibold">{property.title}</span>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-8">
@@ -96,14 +128,19 @@ function PropertyDetail() {
             <img
               src={images[activeImg]}
               alt={property.title}
-              onError={(e) => { (e.currentTarget as HTMLImageElement).src = FALLBACK; }}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = FALLBACK;
+              }}
               className="w-full aspect-[16/10] object-cover"
             />
             {images.length > 1 && (
               <div className="flex gap-2 p-3 overflow-x-auto">
                 {images.map((src, i) => (
-                  <button key={i} onClick={() => setActiveImg(i)}
-                    className={`shrink-0 size-20 rounded-lg overflow-hidden border-2 ${activeImg === i ? "border-saffron" : "border-transparent"}`}>
+                  <button
+                    key={i}
+                    onClick={() => setActiveImg(i)}
+                    className={`shrink-0 size-20 rounded-lg overflow-hidden border-2 ${activeImg === i ? "border-saffron" : "border-transparent"}`}
+                  >
                     <img src={src} alt="" className="size-full object-cover" />
                   </button>
                 ))}
@@ -115,10 +152,18 @@ function PropertyDetail() {
           <div className="bg-card border rounded-2xl p-6 mt-4">
             <div className="flex flex-wrap gap-2 mb-2">
               {property.verified && (
-                <span className="bg-success/10 text-success px-2.5 py-1 rounded-full text-[10px] font-bold uppercase flex items-center gap-1"><ShieldCheck className="size-3" /> Verified</span>
+                <span className="bg-success/10 text-success px-2.5 py-1 rounded-full text-[10px] font-bold uppercase flex items-center gap-1">
+                  <ShieldCheck className="size-3" /> Verified
+                </span>
               )}
-              {property.featured && <span className="bg-saffron text-white px-2.5 py-1 rounded-full text-[10px] font-bold uppercase">Featured</span>}
-              <span className={`text-[10px] px-2.5 py-1 rounded-full font-bold ${flood.cls}`}>{flood.label}</span>
+              {property.featured && (
+                <span className="bg-saffron text-white px-2.5 py-1 rounded-full text-[10px] font-bold uppercase">
+                  Featured
+                </span>
+              )}
+              <span className={`text-[10px] px-2.5 py-1 rounded-full font-bold ${flood.cls}`}>
+                {flood.label}
+              </span>
               {property.vastu_score && property.vastu_score >= 8 && (
                 <span className="text-[10px] px-2.5 py-1 rounded-full font-bold bg-saffron/15 text-saffron flex items-center gap-1">
                   <Sparkles className="size-3" /> Vastu Score {property.vastu_score}/10
@@ -126,16 +171,26 @@ function PropertyDetail() {
               )}
             </div>
             <h1 className="text-2xl md:text-3xl font-bold text-navy">{property.title}</h1>
-            <p className="text-muted-foreground flex items-center gap-1 mt-1"><MapPin className="size-4" /> {property.locality}, {property.city}, {property.district}{property.pincode ? ` - ${property.pincode}` : ""}</p>
+            <p className="text-muted-foreground flex items-center gap-1 mt-1">
+              <MapPin className="size-4" /> {property.locality}, {property.city},{" "}
+              {property.district}
+              {property.pincode ? ` - ${property.pincode}` : ""}
+            </p>
 
             <div className="flex flex-wrap items-end gap-6 mt-4 pt-4 border-t">
               <div>
                 <div className="text-3xl font-bold text-saffron">{formatPrice(property)}</div>
-                <div className="text-xs text-muted-foreground">{property.area_sqft ? `₹${Math.round(property.price / property.area_sqft)}/sqft` : ""}</div>
+                <div className="text-xs text-muted-foreground">
+                  {property.area_sqft
+                    ? `₹${Math.round(property.price / property.area_sqft)}/sqft`
+                    : ""}
+                </div>
               </div>
               <div className="flex gap-6 ml-auto">
                 <Stat label="BHK" value={bhkLabel(property)} Icon={BedDouble} />
-                {property.area_sqft && <Stat label="Area" value={`${property.area_sqft} sqft`} Icon={Maximize} />}
+                {property.area_sqft && (
+                  <Stat label="Area" value={`${property.area_sqft} sqft`} Icon={Maximize} />
+                )}
                 <Stat label="Type" value={typeLabel(property.type)} Icon={ShieldCheck} />
               </div>
             </div>
@@ -143,10 +198,13 @@ function PropertyDetail() {
 
           {/* Flood warning banner */}
           {(property.flood_risk === "high" || property.flood_risk === "medium") && (
-            <div className={`mt-4 rounded-2xl p-4 border-2 ${property.flood_risk === "high" ? "bg-red-50 border-red-300 text-red-900" : "bg-amber-50 border-amber-300 text-amber-900"}`}>
+            <div
+              className={`mt-4 rounded-2xl p-4 border-2 ${property.flood_risk === "high" ? "bg-red-50 border-red-300 text-red-900" : "bg-amber-50 border-amber-300 text-amber-900"}`}
+            >
               <p className="font-bold">⚠️ Flood Risk Notice</p>
               <p className="text-sm mt-1">
-                This area has a {property.flood_risk} historical flood risk. Consider checking elevation, drainage, and monsoon-season records before finalizing.
+                This area has a {property.flood_risk} historical flood risk. Consider checking
+                elevation, drainage, and monsoon-season records before finalizing.
               </p>
             </div>
           )}
@@ -156,9 +214,19 @@ function PropertyDetail() {
             <h2 className="text-xl font-bold text-navy mb-4">Property Details</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
               <Spec label="Furnishing" value={property.furnishing} />
-              <Spec label="Floor" value={property.floor_no != null ? `${property.floor_no} of ${property.total_floors ?? "—"}` : null} />
+              <Spec
+                label="Floor"
+                value={
+                  property.floor_no != null
+                    ? `${property.floor_no} of ${property.total_floors ?? "—"}`
+                    : null
+                }
+              />
               <Spec label="Facing" value={property.facing} />
-              <Spec label="Age" value={property.age_years != null ? `${property.age_years} years` : null} />
+              <Spec
+                label="Age"
+                value={property.age_years != null ? `${property.age_years} years` : null}
+              />
               <Spec label="Parking" value={property.parking ? "Yes" : "No"} />
               <Spec label="RERA" value={property.rera_number} />
               <Spec label="Posted by" value={property.posted_by} />
@@ -170,7 +238,9 @@ function PropertyDetail() {
           {property.description && (
             <div className="bg-card border rounded-2xl p-6 mt-4">
               <h2 className="text-xl font-bold text-navy mb-3">Description</h2>
-              <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">{property.description}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
+                {property.description}
+              </p>
             </div>
           )}
 
@@ -191,10 +261,24 @@ function PropertyDetail() {
           {/* Share */}
           <div className="bg-card border rounded-2xl p-6 mt-4 flex items-center gap-3">
             <span className="font-semibold text-navy">Share:</span>
-            <a href={waLink(property.contact_phone, `Check out this property on Grihaparvesh: ${property.title}`)}
-               target="_blank" rel="noopener" className="px-3 py-1.5 rounded-lg bg-success/10 text-success text-sm font-semibold">WhatsApp</a>
-            <button onClick={() => { navigator.clipboard.writeText(window.location.href); toast.success("Link copied!"); }}
-                    className="px-3 py-1.5 rounded-lg bg-muted text-foreground text-sm font-semibold inline-flex items-center gap-1">
+            <a
+              href={waLink(
+                property.contact_phone,
+                `Check out this property on Grihaparvesh: ${property.title}`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-lg bg-success/10 text-success text-sm font-semibold"
+            >
+              WhatsApp
+            </a>
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText(window.location.href);
+                toast.success("Link copied!");
+              }}
+              className="px-3 py-1.5 rounded-lg bg-muted text-foreground text-sm font-semibold inline-flex items-center gap-1"
+            >
               <Share2 className="size-3.5" /> Copy Link
             </button>
           </div>
@@ -235,7 +319,12 @@ function Spec({ label, value }: { label: string; value: string | null | undefine
 }
 
 function ContactForm({ property }: { property: DBProperty }) {
-  const [data, setData] = useState({ name: "", phone: "", email: "", message: `I'm interested in ${property.title}` });
+  const [data, setData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    message: `I'm interested in ${property.title}`,
+  });
   const [submitting, setSubmitting] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
@@ -244,7 +333,9 @@ function ContactForm({ property }: { property: DBProperty }) {
     setSubmitting(true);
     const { error } = await supabase.from("leads").insert({
       property_id: property.id,
-      buyer_name: data.name, buyer_phone: data.phone, buyer_email: data.email || null,
+      buyer_name: data.name,
+      buyer_phone: data.phone,
+      buyer_email: data.email || null,
       message: data.message,
     });
     setSubmitting(false);
@@ -258,15 +349,40 @@ function ContactForm({ property }: { property: DBProperty }) {
       <h3 className="font-bold text-navy">Contact {property.posted_by}</h3>
       <p className="text-xs text-muted-foreground">{property.contact_name}</p>
       <div className="space-y-3 mt-4">
-        <Input placeholder="Your name *" value={data.name} onChange={(e) => setData({ ...data, name: e.target.value })} />
-        <Input placeholder="Phone *" value={data.phone} onChange={(e) => setData({ ...data, phone: e.target.value })} />
-        <Input type="email" placeholder="Email (optional)" value={data.email} onChange={(e) => setData({ ...data, email: e.target.value })} />
-        <Textarea rows={3} placeholder="Message" value={data.message} onChange={(e) => setData({ ...data, message: e.target.value })} />
-        <Button type="submit" disabled={submitting} className="w-full bg-saffron hover:bg-saffron-dark text-white">
+        <Input
+          placeholder="Your name *"
+          value={data.name}
+          onChange={(e) => setData({ ...data, name: e.target.value })}
+        />
+        <Input
+          placeholder="Phone *"
+          value={data.phone}
+          onChange={(e) => setData({ ...data, phone: e.target.value })}
+        />
+        <Input
+          type="email"
+          placeholder="Email (optional)"
+          value={data.email}
+          onChange={(e) => setData({ ...data, email: e.target.value })}
+        />
+        <Textarea
+          rows={3}
+          placeholder="Message"
+          value={data.message}
+          onChange={(e) => setData({ ...data, message: e.target.value })}
+        />
+        <Button
+          type="submit"
+          disabled={submitting}
+          className="w-full bg-saffron hover:bg-saffron-dark text-white"
+        >
           {submitting ? "Sending…" : "Send Enquiry"}
         </Button>
         {property.contact_phone && (
-          <a href={`tel:${property.contact_phone}`} className="block text-center w-full py-2.5 rounded-md border font-semibold text-sm hover:bg-muted">
+          <a
+            href={`tel:${property.contact_phone}`}
+            className="block text-center w-full py-2.5 rounded-md border font-semibold text-sm hover:bg-muted"
+          >
             <Phone className="inline size-3.5 mr-1" /> Call {property.contact_phone}
           </a>
         )}
@@ -283,34 +399,66 @@ function SiteVisitForm({ property }: { property: DBProperty }) {
     e.preventDefault();
     if (!data.name || !data.phone || !data.date) return toast.error("All fields required");
     const { error } = await supabase.from("site_visits").insert({
-      property_id: property.id, visitor_name: data.name, visitor_phone: data.phone,
-      scheduled_date: data.date, scheduled_time: data.time,
+      property_id: property.id,
+      visitor_name: data.name,
+      visitor_phone: data.phone,
+      scheduled_date: data.date,
+      scheduled_time: data.time,
     });
     if (error) return toast.error(error.message);
     toast.success("Site visit requested! You'll get a confirmation soon.");
     setOpen(false);
   };
 
-  if (!open) return (
-    <Button onClick={() => setOpen(true)} variant="outline" className="w-full h-11">📅 Schedule Site Visit</Button>
-  );
+  if (!open)
+    return (
+      <Button onClick={() => setOpen(true)} variant="outline" className="w-full h-11">
+        📅 Schedule Site Visit
+      </Button>
+    );
 
   return (
     <form onSubmit={submit} className="bg-card border rounded-2xl p-5 space-y-3">
       <h3 className="font-bold text-navy">Schedule Site Visit</h3>
-      <Input placeholder="Your name" value={data.name} onChange={(e) => setData({ ...data, name: e.target.value })} />
-      <Input placeholder="Phone" value={data.phone} onChange={(e) => setData({ ...data, phone: e.target.value })} />
+      <Input
+        placeholder="Your name"
+        value={data.name}
+        onChange={(e) => setData({ ...data, name: e.target.value })}
+      />
+      <Input
+        placeholder="Phone"
+        value={data.phone}
+        onChange={(e) => setData({ ...data, phone: e.target.value })}
+      />
       <div className="grid grid-cols-2 gap-2">
-        <div><Label className="text-xs">Date</Label><Input type="date" value={data.date} onChange={(e) => setData({ ...data, date: e.target.value })} /></div>
-        <div><Label className="text-xs">Time</Label>
-          <select value={data.time} onChange={(e) => setData({ ...data, time: e.target.value })} className="w-full h-9 px-2 border rounded-md bg-background text-sm">
-            {["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM"].map(t => <option key={t}>{t}</option>)}
+        <div>
+          <Label className="text-xs">Date</Label>
+          <Input
+            type="date"
+            value={data.date}
+            onChange={(e) => setData({ ...data, date: e.target.value })}
+          />
+        </div>
+        <div>
+          <Label className="text-xs">Time</Label>
+          <select
+            value={data.time}
+            onChange={(e) => setData({ ...data, time: e.target.value })}
+            className="w-full h-9 px-2 border rounded-md bg-background text-sm"
+          >
+            {["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM"].map((t) => (
+              <option key={t}>{t}</option>
+            ))}
           </select>
         </div>
       </div>
       <div className="flex gap-2">
-        <Button type="submit" className="flex-1 bg-navy hover:bg-navy-light text-white">Confirm Visit</Button>
-        <Button type="button" variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+        <Button type="submit" className="flex-1 bg-navy hover:bg-navy-light text-white">
+          Confirm Visit
+        </Button>
+        <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+          Cancel
+        </Button>
       </div>
     </form>
   );
@@ -321,18 +469,29 @@ function SaveButton({ propertyId, userId }: { propertyId: string; userId: string
 
   useEffect(() => {
     if (!userId) return;
-    supabase.from("saved_properties").select("property_id").eq("user_id", userId).eq("property_id", propertyId).maybeSingle()
+    supabase
+      .from("saved_properties")
+      .select("property_id")
+      .eq("user_id", userId)
+      .eq("property_id", propertyId)
+      .maybeSingle()
       .then(({ data }) => setSaved(!!data));
   }, [userId, propertyId]);
 
   const toggle = async () => {
     if (!userId) return toast.error("Please log in to save properties");
     if (saved) {
-      await supabase.from("saved_properties").delete().eq("user_id", userId).eq("property_id", propertyId);
+      await supabase
+        .from("saved_properties")
+        .delete()
+        .eq("user_id", userId)
+        .eq("property_id", propertyId);
       setSaved(false);
       toast.success("Removed from saved");
     } else {
-      const { error } = await supabase.from("saved_properties").insert({ user_id: userId, property_id: propertyId });
+      const { error } = await supabase
+        .from("saved_properties")
+        .insert({ user_id: userId, property_id: propertyId });
       if (error) return toast.error(error.message);
       setSaved(true);
       toast.success("Saved!");

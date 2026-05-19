@@ -39,7 +39,8 @@ export const bhkLabel = (p: DBProperty): string => {
 
 export const floodBadge = (risk: string | null) => {
   if (risk === "high") return { label: "🔴 High Flood Risk", cls: "bg-red-100 text-red-800" };
-  if (risk === "medium") return { label: "🟡 Moderate Flood Risk", cls: "bg-amber-100 text-amber-900" };
+  if (risk === "medium")
+    return { label: "🟡 Moderate Flood Risk", cls: "bg-amber-100 text-amber-900" };
   return { label: "🟢 Flood Safe", cls: "bg-emerald-100 text-emerald-800" };
 };
 

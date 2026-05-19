@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -26,12 +28,17 @@ export function Footer() {
             </div>
           </div>
           <p className="text-sm text-white/60 leading-relaxed mb-4 max-w-sm">
-            Bihar's most trusted real estate portal — grihaparvesh.in. Find verified properties across 38 districts,
-            from Patna apartments to Gaya plots.
+            Bihar's most trusted real estate portal — grihaparvesh.in. Find verified properties
+            across 38 districts, from Patna apartments to Gaya plots.
           </p>
           <div className="flex gap-3">
             {[Facebook, Instagram, Twitter].map((Icon, i) => (
-              <a key={i} href="#" aria-label="social" className="size-9 rounded-lg bg-white/5 border border-white/10 grid place-items-center hover:bg-saffron hover:border-saffron transition-colors">
+              <a
+                key={i}
+                href="#"
+                aria-label="social"
+                className="size-9 rounded-lg bg-white/5 border border-white/10 grid place-items-center hover:bg-saffron hover:border-saffron transition-colors"
+              >
                 <Icon className="size-4" />
               </a>
             ))}
@@ -41,38 +48,94 @@ export function Footer() {
         <motion.div variants={colVariants}>
           <h4 className="font-semibold mb-4 text-sm">Popular Cities</h4>
           <ul className="space-y-2 text-sm text-white/60">
-            <li><Link to="/properties" search={{ city: "Patna" }} className="hover:text-saffron">Patna Properties</Link></li>
-            <li><Link to="/properties" search={{ city: "Gaya" }} className="hover:text-saffron">Gaya Real Estate</Link></li>
-            <li><Link to="/properties" search={{ city: "Muzaffarpur" }} className="hover:text-saffron">Muzaffarpur Flats</Link></li>
-            <li><Link to="/properties" search={{ city: "Bhagalpur" }} className="hover:text-saffron">Bhagalpur Land</Link></li>
-            <li><Link to="/properties" search={{ city: "Darbhanga" }} className="hover:text-saffron">Darbhanga Houses</Link></li>
+            <li>
+              <Link href="/properties?city=Patna" className="hover:text-saffron">
+                Patna Properties
+              </Link>
+            </li>
+            <li>
+              <Link href="/properties?city=Gaya" className="hover:text-saffron">
+                Gaya Real Estate
+              </Link>
+            </li>
+            <li>
+              <Link href="/properties?city=Muzaffarpur" className="hover:text-saffron">
+                Muzaffarpur Flats
+              </Link>
+            </li>
+            <li>
+              <Link href="/properties?city=Bhagalpur" className="hover:text-saffron">
+                Bhagalpur Land
+              </Link>
+            </li>
+            <li>
+              <Link href="/properties?city=Darbhanga" className="hover:text-saffron">
+                Darbhanga Houses
+              </Link>
+            </li>
           </ul>
         </motion.div>
 
         <motion.div variants={colVariants}>
           <h4 className="font-semibold mb-4 text-sm">Quick Links</h4>
           <ul className="space-y-2 text-sm text-white/60">
-            <li><Link to="/post-property" className="hover:text-saffron">Post Property Free</Link></li>
-            <li><Link to="/pg-hostels" className="hover:text-saffron">PG / Hostels</Link></li>
-            <li><Link to="/new-projects" className="hover:text-saffron">New Projects</Link></li>
-            <li><Link to="/emi-calculator" className="hover:text-saffron">EMI Calculator</Link></li>
-            <li><Link to="/login" className="hover:text-saffron">Login / Sign Up</Link></li>
+            <li>
+              <Link href="/post-property" className="hover:text-saffron">
+                Post Property Free
+              </Link>
+            </li>
+            <li>
+              <Link href="/pg-hostels" className="hover:text-saffron">
+                PG / Hostels
+              </Link>
+            </li>
+            <li>
+              <Link href="/new-projects" className="hover:text-saffron">
+                New Projects
+              </Link>
+            </li>
+            <li>
+              <Link href="/emi-calculator" className="hover:text-saffron">
+                EMI Calculator
+              </Link>
+            </li>
+            <li>
+              <Link href="/login" className="hover:text-saffron">
+                Login / Sign Up
+              </Link>
+            </li>
           </ul>
         </motion.div>
 
         <motion.div variants={colVariants}>
           <h4 className="font-semibold mb-4 text-sm">Contact</h4>
           <ul className="space-y-3 text-sm text-white/60">
-            <li className="flex items-start gap-2"><MapPin className="size-4 mt-0.5 shrink-0 text-saffron" /><span>Maurya Lok Complex, Dak Bungalow Rd, Patna 800001</span></li>
-            <li className="flex items-center gap-2"><Phone className="size-4 text-saffron" /><span>+91 84349 45045</span></li>
-            <li className="flex items-center gap-2"><Mail className="size-4 text-saffron" /><span>support@grihaparvesh.in</span></li>
+            <li className="flex items-start gap-2">
+              <MapPin className="size-4 mt-0.5 shrink-0 text-saffron" />
+              <span>Maurya Lok Complex, Dak Bungalow Rd, Patna 800001</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <Phone className="size-4 text-saffron" />
+              <span>+91 84349 45045</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <Mail className="size-4 text-saffron" />
+              <span>support@grihaparvesh.in</span>
+            </li>
           </ul>
         </motion.div>
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between text-xs text-white/50 gap-3">
-        <p>© 2026 Grihaparvesh Properties Pvt Ltd. All rights reserved. <span className="font-hindi">सभी अधिकार सुरक्षित।</span></p>
-        <div className="flex gap-5"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a></div>
+        <p>
+          © 2026 Grihaparvesh Properties Pvt Ltd. All rights reserved.{" "}
+          <span className="font-hindi">सभी अधिकार सुरक्षित।</span>
+        </p>
+        <div className="flex gap-5">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Sitemap</a>
+        </div>
       </div>
     </footer>
   );

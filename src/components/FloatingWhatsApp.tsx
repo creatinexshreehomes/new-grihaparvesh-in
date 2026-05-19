@@ -19,8 +19,14 @@ export function FloatingWhatsApp() {
     >
       {!reduce && (
         <>
-          <span className="absolute inset-0 rounded-full" style={{ background: "#25D366", animation: "wa-ring 2s ease-out infinite" }} />
-          <span className="absolute inset-0 rounded-full" style={{ background: "#25D366", animation: "wa-ring 2s ease-out 1s infinite" }} />
+          <span
+            className="absolute inset-0 rounded-full"
+            style={{ background: "#25D366", animation: "wa-ring 2s ease-out infinite" }}
+          />
+          <span
+            className="absolute inset-0 rounded-full"
+            style={{ background: "#25D366", animation: "wa-ring 2s ease-out 1s infinite" }}
+          />
         </>
       )}
       <svg viewBox="0 0 24 24" className="size-7 text-white relative z-10" fill="currentColor">

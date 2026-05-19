@@ -16,6 +16,11 @@ dist-ssr
 .nitro
 *.local
 
+# Next.js ignores
+.next/
+out/
+.env*.local
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

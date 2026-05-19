@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+"use client";
+
 import { GraduationCap, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Header } from "@/components/Header";
@@ -8,21 +9,22 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import type { DBProperty } from "@/lib/property-helpers";
 
-export const Route = createFileRoute("/pg-hostels")({
-  head: () => ({ meta: [{ title: "PG & Hostels in Bihar — Grihaparvesh" }, { name: "description", content: "Affordable PG accommodations and hostels for students and professionals in Patna, Gaya and across Bihar." }] }),
-  component: PgPage,
-});
-
-function PgPage() {
+export default function PgPage() {
   const [pgs, setPgs] = useState<DBProperty[]>([]);
   const [loading, setLoading] = useState(true);
   const [acFilter, setAcFilter] = useState<"all" | "ac" | "non-ac">("all");
   const [meals, setMeals] = useState(false);
 
   useEffect(() => {
-    supabase.from("properties").select("*").eq("status", "active").or("type.eq.pg,purpose.eq.pg").then(({ data }) => {
-      setPgs(data || []); setLoading(false);
-    });
+    supabase
+      .from("properties")
+      .select("*")
+      .eq("status", "active")
+      .or("type.eq.pg,purpose.eq.pg")
+      .then(({ data }) => {
+        setPgs(data || []);
+        setLoading(false);
+      });
   }, []);
 
   const filtered = pgs.filter((p) => {
@@ -43,7 +45,10 @@ function PgPage() {
           </div>
           <h1 className="text-3xl md:text-5xl font-bold leading-tight">PG & Hostels in Bihar</h1>
           <p className="font-hindi text-white/70 mt-2">पीजी और हॉस्टल</p>
-          <p className="mt-4 text-white/80 max-w-xl">Affordable, verified accommodations near Patna University, NIT Patna, BIT Mesra and other top institutes.</p>
+          <p className="mt-4 text-white/80 max-w-xl">
+            Affordable, verified accommodations near Patna University, NIT Patna, BIT Mesra and
+            other top institutes.
+          </p>
         </div>
       </section>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
@@ -52,18 +57,37 @@ function PgPage() {
           <h2 className="text-2xl font-bold text-navy">{filtered.length} PG accommodations</h2>
           <div className="ml-auto flex flex-wrap gap-2 text-xs">
             {(["all", "ac", "non-ac"] as const).map((v) => (
-              <button key={v} onClick={() => setAcFilter(v)} className={`px-3 py-1.5 rounded-full border font-semibold uppercase ${acFilter === v ? "bg-saffron text-white border-saffron" : ""}`}>{v}</button>
+              <button
+                key={v}
+                onClick={() => setAcFilter(v)}
+                className={`px-3 py-1.5 rounded-full border font-semibold uppercase ${acFilter === v ? "bg-saffron text-white border-saffron" : ""}`}
+              >
+                {v}
+              </button>
             ))}
-            <button onClick={() => setMeals(!meals)} className={`px-3 py-1.5 rounded-full border font-semibold ${meals ? "bg-navy text-white border-navy" : ""}`}>Meals included</button>
+            <button
+              onClick={() => setMeals(!meals)}
+              className={`px-3 py-1.5 rounded-full border font-semibold ${meals ? "bg-navy text-white border-navy" : ""}`}
+            >
+              Meals included
+            </button>
           </div>
         </div>
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-96 rounded-2xl" />)}</div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <Skeleton key={i} className="h-96 rounded-2xl" />
+            ))}
+          </div>
         ) : filtered.length === 0 ? (
-          <p className="text-center text-muted-foreground py-12">No PG accommodations match your filters.</p>
+          <p className="text-center text-muted-foreground py-12">
+            No PG accommodations match your filters.
+          </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filtered.map((p) => <PropertyCard key={p.id} property={p} />)}
+            {filtered.map((p) => (
+              <PropertyCard key={p.id} property={p} />
+            ))}
           </div>
         )}
       </div>

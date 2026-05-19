@@ -14,19 +14,40 @@ import cityVaishali from "@/assets/city-vaishali.jpg";
 import cityHajipur from "@/assets/city-hajipur.jpg";
 
 export const BIHAR_DISTRICTS = [
-  "Patna", "Gaya", "Muzaffarpur", "Bhagalpur", "Darbhanga",
-  "Purnia", "Nalanda", "Vaishali", "Begusarai", "Samastipur",
-  "Ara", "Siwan", "Motihari", "Sitamarhi", "Hajipur",
+  "Patna",
+  "Gaya",
+  "Muzaffarpur",
+  "Bhagalpur",
+  "Darbhanga",
+  "Purnia",
+  "Nalanda",
+  "Vaishali",
+  "Begusarai",
+  "Samastipur",
+  "Ara",
+  "Siwan",
+  "Motihari",
+  "Sitamarhi",
+  "Hajipur",
 ];
 
 export const PROPERTY_TYPES = [
-  "Flat / Apartment", "Independent House", "Villa", "Plot / Land",
-  "Commercial Shop", "Office Space", "PG / Hostel", "Agricultural Land",
+  "Flat / Apartment",
+  "Independent House",
+  "Villa",
+  "Plot / Land",
+  "Commercial Shop",
+  "Office Space",
+  "PG / Hostel",
+  "Agricultural Land",
 ];
 
 export const BUDGET_RANGES = [
-  "Under ₹20 Lakh", "₹20L - ₹50L", "₹50L - ₹1 Cr",
-  "₹1 Cr - ₹2 Cr", "Above ₹2 Cr",
+  "Under ₹20 Lakh",
+  "₹20L - ₹50L",
+  "₹50L - ₹1 Cr",
+  "₹1 Cr - ₹2 Cr",
+  "Above ₹2 Cr",
 ];
 
 export const BHK_OPTIONS = ["1 BHK", "2 BHK", "3 BHK", "4 BHK", "5+ BHK", "Villa", "Plot"];
@@ -48,8 +69,8 @@ export type Property = {
   city: string;
   district: string;
   pincode: string;
-  image: string;
-  gallery: string[];
+  image: any;
+  gallery: any[];
   postedBy: "Owner" | "Agent" | "Builder";
   verified: boolean;
   featured?: boolean;
@@ -93,7 +114,8 @@ export const PROPERTIES: Property[] = [
     age: "2 years",
     parking: "2 Covered",
     amenities: ["Lift", "Power Backup", "24x7 Security", "Gym", "Water Supply", "Park"],
-    description: "Premium 3 BHK apartment in heart of Patna. Walking distance from market. Vastu compliant.",
+    description:
+      "Premium 3 BHK apartment in heart of Patna. Walking distance from market. Vastu compliant.",
     contactName: "Rajeev Kumar",
     contactPhone: "+919876543210",
     postedAt: "2 days ago",

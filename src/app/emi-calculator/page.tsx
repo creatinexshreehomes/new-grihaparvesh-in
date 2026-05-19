@@ -1,16 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+"use client";
+
 import { Calculator } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Slider } from "@/components/ui/slider";
 
-export const Route = createFileRoute("/emi-calculator")({
-  head: () => ({ meta: [{ title: "Home Loan EMI Calculator — Grihaparvesh" }, { name: "description", content: "Calculate your home loan EMI instantly. Plan your property purchase in Bihar." }] }),
-  component: EMI,
-});
-
-function EMI() {
+export default function EMI() {
   const [principal, setPrincipal] = useState(5000000);
   const [rate, setRate] = useState(8.5);
   const [years, setYears] = useState(20);
@@ -40,9 +36,33 @@ function EMI() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-8">
           <div className="bg-card border rounded-2xl p-6 md:p-8 space-y-8">
-            <FieldSlider label="Loan Amount" value={principal} onChange={setPrincipal} min={500000} max={50000000} step={100000} display={fmt(principal)} />
-            <FieldSlider label="Interest Rate (% p.a.)" value={rate} onChange={setRate} min={6} max={15} step={0.1} display={`${rate.toFixed(1)}%`} />
-            <FieldSlider label="Loan Tenure (years)" value={years} onChange={setYears} min={1} max={30} step={1} display={`${years} years`} />
+            <FieldSlider
+              label="Loan Amount"
+              value={principal}
+              onChange={setPrincipal}
+              min={500000}
+              max={50000000}
+              step={100000}
+              display={fmt(principal)}
+            />
+            <FieldSlider
+              label="Interest Rate (% p.a.)"
+              value={rate}
+              onChange={setRate}
+              min={6}
+              max={15}
+              step={0.1}
+              display={`${rate.toFixed(1)}%`}
+            />
+            <FieldSlider
+              label="Loan Tenure (years)"
+              value={years}
+              onChange={setYears}
+              min={1}
+              max={30}
+              step={1}
+              display={`${years} years`}
+            />
           </div>
 
           <div className="bg-navy text-white rounded-2xl p-6 md:p-8 self-start">
@@ -54,11 +74,18 @@ function EMI() {
               <Row label="Total Payable" value={fmt(total)} bold />
             </div>
             <div className="mt-6 h-3 rounded-full bg-white/10 overflow-hidden flex">
-              <div className="bg-saffron h-full" style={{ width: `${(principal / total) * 100}%` }} />
-              <div className="bg-success h-full" style={{ width: `${(interest / total) * 100}%` }} />
+              <div
+                className="bg-saffron h-full"
+                style={{ width: `${(principal / total) * 100}%` }}
+              />
+              <div
+                className="bg-success h-full"
+                style={{ width: `${(interest / total) * 100}%` }}
+              />
             </div>
             <div className="flex justify-between text-xs mt-2 text-white/70">
-              <span>● Principal</span><span>● Interest</span>
+              <span>● Principal</span>
+              <span>● Interest</span>
             </div>
           </div>
         </div>
@@ -68,11 +95,36 @@ function EMI() {
   );
 }
 
-function FieldSlider({ label, value, onChange, min, max, step, display }: { label: string; value: number; onChange: (v: number) => void; min: number; max: number; step: number; display: string }) {
+function FieldSlider({
+  label,
+  value,
+  onChange,
+  min,
+  max,
+  step,
+  display,
+}: {
+  label: string;
+  value: number;
+  onChange: (v: number) => void;
+  min: number;
+  max: number;
+  step: number;
+  display: string;
+}) {
   return (
     <div>
-      <div className="flex justify-between mb-2"><span className="text-sm font-semibold text-navy">{label}</span><span className="text-sm font-bold text-saffron">{display}</span></div>
-      <Slider min={min} max={max} step={step} value={[value]} onValueChange={(v) => onChange(v[0])} />
+      <div className="flex justify-between mb-2">
+        <span className="text-sm font-semibold text-navy">{label}</span>
+        <span className="text-sm font-bold text-saffron">{display}</span>
+      </div>
+      <Slider
+        min={min}
+        max={max}
+        step={step}
+        value={[value]}
+        onValueChange={(v) => onChange(v[0])}
+      />
     </div>
   );
 }
