@@ -36,7 +36,7 @@ export function Footer() {
               </a>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         <motion.div variants={colVariants}>
           <h4 className="font-semibold mb-4 text-sm">Popular Cities</h4>
@@ -47,7 +47,7 @@ export function Footer() {
             <li><Link to="/properties" search={{ city: "Bhagalpur" }} className="hover:text-saffron">Bhagalpur Land</Link></li>
             <li><Link to="/properties" search={{ city: "Darbhanga" }} className="hover:text-saffron">Darbhanga Houses</Link></li>
           </ul>
-        </div>
+        </motion.div>
 
         <motion.div variants={colVariants}>
           <h4 className="font-semibold mb-4 text-sm">Quick Links</h4>
@@ -58,7 +58,7 @@ export function Footer() {
             <li><Link to="/emi-calculator" className="hover:text-saffron">EMI Calculator</Link></li>
             <li><Link to="/login" className="hover:text-saffron">Login / Sign Up</Link></li>
           </ul>
-        </div>
+        </motion.div>
 
         <motion.div variants={colVariants}>
           <h4 className="font-semibold mb-4 text-sm">Contact</h4>
@@ -67,8 +67,8 @@ export function Footer() {
             <li className="flex items-center gap-2"><Phone className="size-4 text-saffron" /><span>+91 84349 45045</span></li>
             <li className="flex items-center gap-2"><Mail className="size-4 text-saffron" /><span>support@grihaparvesh.in</span></li>
           </ul>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between text-xs text-white/50 gap-3">
         <p>© 2026 Grihaparvesh Properties Pvt Ltd. All rights reserved. <span className="font-hindi">सभी अधिकार सुरक्षित।</span></p>
