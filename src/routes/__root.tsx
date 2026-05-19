@@ -120,10 +120,16 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const location = useRouterState({ select: (s) => s.location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <ScrollProgress />
+      <AnimatePresence mode="wait">
+        <PageTransition key={location}>
+          <Outlet />
+        </PageTransition>
+      </AnimatePresence>
       <FloatingWhatsApp />
       <Toaster richColors position="top-right" />
     </QueryClientProvider>
